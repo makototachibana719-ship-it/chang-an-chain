@@ -1,0 +1,74 @@
+crypto_config:
+- domain: chainmaker.org
+  host_name: wx-org5
+  count: 1
+  pk_algo: ecc_p256
+  ski_hash: sha256
+  tls_mode: 0
+  pkcs11:
+    enabled: false
+    type: pkcs11
+    library: /usr/local/lib64/pkcs11/libupkcs11.so
+    label: HSM
+    password: "" # supply locally when needed
+    session_cache_size: 10
+    hash: SHA256
+  specs:
+    expire_year: 10
+    sans: &id001
+    - chainmaker.org
+    - localhost
+    - 127.0.0.1
+  location:
+    country: CN
+    locality: Beijing
+    province: Beijing
+  ca:
+    location:
+      country: CN
+      locality: Beijing
+      province: Beijing
+    specs:
+      expire_year: 10
+      sans: *id001
+  node:
+  - type: consensus
+    count: 1
+    location:
+      country: CN
+      locality: Beijing
+      province: Beijing
+    specs:
+      expire_year: 5
+      sans: *id001
+  - type: common
+    count: 1
+    location:
+      country: CN
+      locality: Beijing
+      province: Beijing
+    specs:
+      expire_year: 5
+      sans: *id001
+  user:
+  - type: admin
+    count: 1
+    location:
+      country: CN
+      locality: Beijing
+      province: Beijing
+    expire_year: 5
+  - type: client
+    count: 1
+    location:
+      country: CN
+      locality: Beijing
+      province: Beijing
+    expire_year: 5
+  - type: light
+    count: 1
+    location:
+      country: CN
+      locality: Beijing
+      province: Beijing
+    expire_year: 5

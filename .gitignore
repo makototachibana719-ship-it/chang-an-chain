@@ -24,6 +24,8 @@ logs/
 *.pem
 *.p12
 *.pfx
+*.crt
+users.json
 *secret*
 *token*
 *password*
@@ -32,3 +34,4 @@ logs/
 
 # Staging area for unreviewed virtual-machine exports
 虚拟机项目/待检查导入/
+tmp/

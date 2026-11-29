@@ -1,0 +1,35 @@
+chain_client:
+  chain_id: chain1
+  org_id: wx-org1.chainmaker.org
+  user_key_file_path: /home/makoto/zuodequandui-lab/1027-p2p/chainmaker-go/build/crypto-config/wx-org1.chainmaker.org/user/client1/client1.tls.key
+  user_crt_file_path: /home/makoto/zuodequandui-lab/1027-p2p/chainmaker-go/build/crypto-config/wx-org1.chainmaker.org/user/client1/client1.tls.crt
+  user_sign_key_file_path: /home/makoto/zuodequandui-lab/1027-p2p/chainmaker-go/build/crypto-config/wx-org1.chainmaker.org/user/client1/client1.sign.key
+  user_sign_crt_file_path: /home/makoto/zuodequandui-lab/1027-p2p/chainmaker-go/build/crypto-config/wx-org1.chainmaker.org/user/client1/client1.sign.crt
+  retry_limit: 20
+  retry_interval: 500
+  enable_normal_key: false
+  enable_tx_result_dispatcher: true
+  nodes:
+  - node_addr: 127.0.0.1:12305
+    conn_cnt: 1
+    enable_tls: true
+    tls_host_name: chainmaker.org
+    trust_root_paths:
+    - /home/makoto/zuodequandui-lab/1027-p2p/org5-material/wx-org5.chainmaker.org/ca
+  archive:
+    type: mysql
+    dest: "" # supply locally when needed
+    secret_key: "" # supply locally when needed
+  rpc_client:
+    max_receive_message_size: 100
+    max_send_message_size: 100
+    send_tx_timeout: 60
+    get_tx_timeout: 60
+  pkcs11:
+    enabled: false
+    library: /usr/local/lib64/pkcs11/libupkcs11.so
+    label: HSM
+    password: "" # supply locally when needed
+    session_cache_size: 10
+    hash: SHA256
+  archive_center_query_first: true

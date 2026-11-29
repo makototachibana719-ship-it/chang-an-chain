@@ -1,0 +1,152 @@
+web:
+  # Web监听网卡地址
+  address:  0.0.0.0
+  # Web监听端口
+  port:     9997
+  # 是否开启跨域:
+  cross_domain:  true
+  #对外暴露地址（公网）
+  third_apply_url:  http://127.0.0.1:9996
+  #主子链服务地址
+  relay_cross_chain_url:  http://subchain-service:8888
+   # evm合约编译服务，http://127.0.0.1:8888
+  contract_compile_url:  http://cm_compiler_server:9999
+  # prometheus监控端口
+  monitor_port: 13582
+  #管理后台密钥,用于管理后台调用浏览器接口校验
+  manage_backend_api_key: "" # supply locally when needed
+  # 登录过期时间,单位：天
+  login_expire_time: 7
+  # admin账户登录密码
+  admin_password: "" # supply locally when needed
+
+#mysql配置信息
+db:
+  #数据库连接信息
+  host: cm_explorer_db
+  #数据库端口
+  port: 3306
+  #数据库用户名
+  username: root
+  #数据库密码
+  password: "" # supply locally when needed
+  #数据库名称
+  database: chainmaker_explorer
+  # 表/索引-名称前缀（用于同一个数据库启动不同浏览器）
+  prefix: 
+  #db类型： ClickHouse / Mysql / Pgsql
+  db_provider: Mysql
+  #批量插入最大字节数（单位kb），默认256kb
+  max_byte_size: 1024
+  #单表插入，更新线程池最大并发数，默认10，最大50.
+  max_pool_size: 10
+
+db_redis:
+  #cluster:集群/node：单机
+  type: node
+  host:
+    - redis:6379
+  username:
+  password: "" # supply locally when needed
+  prefix: explorer_
+
+chain:
+  # 是否订阅链
+  subscribe: true
+  # 是否开启右上方订阅选项
+  show_config: true
+  #是否主链
+  is_main_chain: true
+  #主链名称
+  main_chain_name: zuodequandui-chain
+  #主链ID
+  main_chain_id: zuodequandui-chain1
+    #链子did合约名称，默认使用第一个did合约
+  contract_config:
+    - chain_id: zuodequandui-chain1
+      # 主did合约名称，用于多个did合约操作同一账户时，确认使用哪一个did合约,默认使用第一个did合约
+      main_did_contract_name: DID
+
+# 订阅链配置
+chains:
+  - chain_id: chainmaker_pk
+    auth_type: public
+    org_id:
+    hash_type: SM3
+    tls_model: 0 #0：单证书模式，1：双证书模式
+    tls: false #是否开启tls,ture/false
+    user:
+      user_sign_key_file_path: ../configs/crypto-config/node1/user/client1/client1.key
+      user_sign_crt_file_path: 
+      user_tls_key_file_path: 
+      user_tls_crt_file_path: 
+      user_enc_key_file_path: 
+      user_enc_crt_file_path: 
+    nodes:
+      - tls_host: chainmaker.org
+        ca_paths:
+        remotes: pre-chain1.cnbn.org.cn:12391
+      - tls_host: chainmaker.org
+        ca_paths:
+        remotes: pre-chain2.cnbn.org.cn:12392
+
+# 敏感词过滤腾讯云服务
+sensitive:
+  enable: false
+  secret_id: "" # supply locally when needed
+  secret_key: "" # supply locally when needed
+
+
+# 告警
+alarmer:
+  # 开启企业微信告警
+  wechat_enable: false
+  # 开启钉钉告警
+  ding_enable: false
+  # 企业应用token
+  wechat_access_token: "" # supply locally when needed
+  # 钉钉应用token
+  ding_access_token: "" # supply locally when needed
+  # 告警信息前缀
+  prefix: 123456
+
+# 监控（告警信息请填写alarmer）
+monitor:
+  # 是否启用
+  enable: false
+  # 敏感词过滤预警返回最大交易数
+  safe_word_limit: 10
+  # 单用户短期大批量交易监控
+  monitor_tx:
+    # 间隔期内用户最大发交易数
+    max_tx_num: 10000
+    # 单次查询交易数
+    tx_limit: 1000
+  # 节点间允许最大区块高度差
+  max_height_diff: 10
+  # 最大尝试连接节点次数
+  try_conn_num: 3
+  # 触发间隔 (min) 至少10min
+  interval: 1
+  # 监控节点信息
+  chains:
+    - chain_id: chainmaker_pk
+      auth_type: public
+      org_id:
+      hash_type: SM3
+      tls_model: 1 #0：单证书模式，1：双证书模式
+      tls: false #是否开启tls,ture/false
+      user:
+        user_sign_key_file_path: ../configs/crypto-config/node1/user/client1/client1.key
+        user_sign_crt_file_path: 
+        user_tls_key_file_path: 
+        user_tls_crt_file_path: 
+        user_enc_key_file_path: 
+        user_enc_crt_file_path: 
+      nodes:
+        - tls_host: chainmaker.org
+          ca_paths:
+          remotes: pre-chain1.cnbn.org.cn:12391
+        - tls_host: chainmaker.org
+          ca_paths:
+          remotes: pre-chain2.cnbn.org.cn:12392
