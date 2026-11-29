@@ -1,0 +1,34 @@
+# Local runtime and editor files
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Generated blockchain/runtime data
+build/
+data/
+log/
+logs/
+*.log
+*.7z
+*.zip
+*.tar
+*.tar.gz
+
+# Keys and machine-specific settings must be reviewed before any import
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*token*
+*password*
+.env
+.env.*
+
+# Staging area for unreviewed virtual-machine exports
+虚拟机项目/待检查导入/

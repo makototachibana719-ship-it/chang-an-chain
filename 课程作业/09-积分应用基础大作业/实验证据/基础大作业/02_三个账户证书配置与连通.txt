@@ -1,0 +1,416 @@
+(base) makoto@zuodequandui-vm:~/zuodequandui-lab/0929-chainmaker/chainmaker-go/tools/cmc$ cd "$CMC_DIR"
+
+for user in admin alice bob; do
+  printf '\n===== %s =====\n' "$user"
+  ./cmc client chainconfig query \
+    --sdk-conf-path="$POINTS/config/$user.yml" \
+    --enable-cert-hash=false
+done
+
+===== admin =====
+{
+  "account_config": {
+    "default_gas": 100,
+    "default_gas_price": 0.1,
+    "install_base_gas": 10000,
+    "install_gas_price": 0.001
+  },
+  "auth_type": "permissionedWithCert",
+  "block": {
+    "block_interval": 200,
+    "block_size": 500,
+    "block_timeout": 30,
+    "block_tx_capacity": 1000,
+    "tx_timeout": 600,
+    "tx_timestamp_verify": true
+  },
+  "chain_id": "chain1",
+  "consensus": {
+    "nodes": [
+      {
+        "node_id": [
+          "QmVaLj1qD4XUMd6aFZ9oGTjS3eC8mndDsJjUTczBLiM6Tf"
+        ],
+        "org_id": "wx-org1.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmWhHzFc3BTMv2wJF9Wpg2uoaFSK3yS2VKSZx8R2umv71E"
+        ],
+        "org_id": "wx-org2.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmNkFvyD9XT4goo29vPmyJFmuYPyBaR8mSYtd4edaXXBAd"
+        ],
+        "org_id": "wx-org3.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmYWAv7dNh9vSwN5xU5MK5WqTGT4QAxPSEhK9ZYUQLiQBV"
+        ],
+        "org_id": "wx-org4.chainmaker.org"
+      }
+    ],
+    "type": 1
+  },
+  "contract": {},
+  "core": {
+    "consensus_turbo_config": {},
+    "enable_conflicts_bit_window": true,
+    "tx_scheduler_timeout": 10,
+    "tx_scheduler_validate_timeout": 10
+  },
+  "crypto": {
+    "hash": "SHA256"
+  },
+  "resource_policies": [
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "SELF"
+      },
+      "resource_name": "CHAIN_CONFIG-NODE_ID_UPDATE"
+    },
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "MAJORITY"
+      },
+      "resource_name": "CHAIN_CONFIG-TRUST_ROOT_ADD"
+    },
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "ANY"
+      },
+      "resource_name": "CHAIN_CONFIG-CERTS_FREEZE"
+    },
+    {
+      "policy": {
+        "rule": "ANY"
+      },
+      "resource_name": "CONTRACT_MANAGE-INIT_CONTRACT"
+    }
+  ],
+  "trust_roots": [
+    {
+      "org_id": "wx-org4.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDCQ9UMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnNC5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmc0LmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmc0LmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzQuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATeeuVRpPCpsn8jSQJH\nPa1r6ZV96rf2f4YNgAfm95tEjD9a22J/hqrv/1NuL6dRrZ3G+JqKMXNS9XxU26AE\n/Lvpo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCBboKI7GwO/lwuacpV71C995xS32qRj0N6rmdzU5LvJWTBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmc0LmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIQCYod3EHkR3ZOEh70pp+vUv\n/T2EBeek1MwK/3DNzvCW9gIgcnd7f18Otv0SP2eSqkdMbuE3RMzaSTcZ7rsy26OM\nMCk=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org3.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDDHINMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMy5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmczLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmczLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzMuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASjRcd7uMq/Y0vXNf+h\nTJWyOglwUjbVi0Q4vZimagEm+LTpw+hZR31VlZ0utnByCEuElQ6WIMVj0PVszV6m\nhFEAo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCDXCAwY8syqBT1B85BKG2f5dRpEBL7V+adO1VtP9NEoUjBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmczLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIC4kgfxWnVllKr9Fw5BxlV+W\nvdmOoxv2R42IETx/0JoYAiEAmSqYdBUSCz2ktTKcCtSeq1xfRWcV9Xuv3YgB1C3s\nG7E=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org2.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDBb0VMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMi5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmcyLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmcyLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzIuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQWTUwBifY+HHia77/E\nzQBOJJhbrp/3DGOI4YLvjQsuj3eq0rPjKFfMhpkF27ots4zc1KEb11kbh+OIrBCD\nhmhqo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCDv7wZFWY7GeH/y2aefSyzWCt+gZiRsHauqS0++wVynJzBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmcyLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIQDS+FQtXHS06ygJAS9k0fpA\nVra4Mt4m+vS5sRqlF7pgsQIgMdfN0N7fYcpRLdOf/4i+/U0Pv0rdO+EadYzzskUF\nnNk=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org1.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDCWX0MAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMS5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmcxLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmcxLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzEuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDg+g4yXeTifbMonPF\n/XiCmW3p694u3mLs46qv1sbnAXewbX3qh94lSy18+Ym9LCxNWB7U4gbJvUjIZo95\n/PMro4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCAG6R/2Rl424NykAYe6ujdKgAwpuE4fBJItunsAIkkB+TBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmcxLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIEXu+SBj3+nmEYqMrXTA2QeJ\nZI4luuUC41IPpz4GlPTvAiEAqabAR4uP/9HfL1aNnCvfhgmIUZGiXl4mu7j98F+O\nXiA=\n-----END CERTIFICATE-----\n"
+      ]
+    }
+  ],
+  "version": "2030400",
+  "vm": {
+    "addr_type": 2,
+    "native": {
+      "multisign": {
+        "enable_manual_run": true
+      }
+    },
+    "support_list": [
+      "wasmer",
+      "gasm",
+      "evm",
+      "dockergo",
+      "wxvm"
+    ]
+  }
+}
+
+===== alice =====
+{
+  "account_config": {
+    "default_gas": 100,
+    "default_gas_price": 0.1,
+    "install_base_gas": 10000,
+    "install_gas_price": 0.001
+  },
+  "auth_type": "permissionedWithCert",
+  "block": {
+    "block_interval": 200,
+    "block_size": 500,
+    "block_timeout": 30,
+    "block_tx_capacity": 1000,
+    "tx_timeout": 600,
+    "tx_timestamp_verify": true
+  },
+  "chain_id": "chain1",
+  "consensus": {
+    "nodes": [
+      {
+        "node_id": [
+          "QmVaLj1qD4XUMd6aFZ9oGTjS3eC8mndDsJjUTczBLiM6Tf"
+        ],
+        "org_id": "wx-org1.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmWhHzFc3BTMv2wJF9Wpg2uoaFSK3yS2VKSZx8R2umv71E"
+        ],
+        "org_id": "wx-org2.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmNkFvyD9XT4goo29vPmyJFmuYPyBaR8mSYtd4edaXXBAd"
+        ],
+        "org_id": "wx-org3.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmYWAv7dNh9vSwN5xU5MK5WqTGT4QAxPSEhK9ZYUQLiQBV"
+        ],
+        "org_id": "wx-org4.chainmaker.org"
+      }
+    ],
+    "type": 1
+  },
+  "contract": {},
+  "core": {
+    "consensus_turbo_config": {},
+    "enable_conflicts_bit_window": true,
+    "tx_scheduler_timeout": 10,
+    "tx_scheduler_validate_timeout": 10
+  },
+  "crypto": {
+    "hash": "SHA256"
+  },
+  "resource_policies": [
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "SELF"
+      },
+      "resource_name": "CHAIN_CONFIG-NODE_ID_UPDATE"
+    },
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "MAJORITY"
+      },
+      "resource_name": "CHAIN_CONFIG-TRUST_ROOT_ADD"
+    },
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "ANY"
+      },
+      "resource_name": "CHAIN_CONFIG-CERTS_FREEZE"
+    },
+    {
+      "policy": {
+        "rule": "ANY"
+      },
+      "resource_name": "CONTRACT_MANAGE-INIT_CONTRACT"
+    }
+  ],
+  "trust_roots": [
+    {
+      "org_id": "wx-org4.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDCQ9UMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnNC5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmc0LmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmc0LmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzQuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATeeuVRpPCpsn8jSQJH\nPa1r6ZV96rf2f4YNgAfm95tEjD9a22J/hqrv/1NuL6dRrZ3G+JqKMXNS9XxU26AE\n/Lvpo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCBboKI7GwO/lwuacpV71C995xS32qRj0N6rmdzU5LvJWTBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmc0LmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIQCYod3EHkR3ZOEh70pp+vUv\n/T2EBeek1MwK/3DNzvCW9gIgcnd7f18Otv0SP2eSqkdMbuE3RMzaSTcZ7rsy26OM\nMCk=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org3.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDDHINMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMy5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmczLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmczLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzMuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASjRcd7uMq/Y0vXNf+h\nTJWyOglwUjbVi0Q4vZimagEm+LTpw+hZR31VlZ0utnByCEuElQ6WIMVj0PVszV6m\nhFEAo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCDXCAwY8syqBT1B85BKG2f5dRpEBL7V+adO1VtP9NEoUjBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmczLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIC4kgfxWnVllKr9Fw5BxlV+W\nvdmOoxv2R42IETx/0JoYAiEAmSqYdBUSCz2ktTKcCtSeq1xfRWcV9Xuv3YgB1C3s\nG7E=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org2.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDBb0VMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMi5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmcyLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmcyLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzIuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQWTUwBifY+HHia77/E\nzQBOJJhbrp/3DGOI4YLvjQsuj3eq0rPjKFfMhpkF27ots4zc1KEb11kbh+OIrBCD\nhmhqo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCDv7wZFWY7GeH/y2aefSyzWCt+gZiRsHauqS0++wVynJzBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmcyLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIQDS+FQtXHS06ygJAS9k0fpA\nVra4Mt4m+vS5sRqlF7pgsQIgMdfN0N7fYcpRLdOf/4i+/U0Pv0rdO+EadYzzskUF\nnNk=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org1.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDCWX0MAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMS5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmcxLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmcxLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzEuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDg+g4yXeTifbMonPF\n/XiCmW3p694u3mLs46qv1sbnAXewbX3qh94lSy18+Ym9LCxNWB7U4gbJvUjIZo95\n/PMro4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCAG6R/2Rl424NykAYe6ujdKgAwpuE4fBJItunsAIkkB+TBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmcxLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIEXu+SBj3+nmEYqMrXTA2QeJ\nZI4luuUC41IPpz4GlPTvAiEAqabAR4uP/9HfL1aNnCvfhgmIUZGiXl4mu7j98F+O\nXiA=\n-----END CERTIFICATE-----\n"
+      ]
+    }
+  ],
+  "version": "2030400",
+  "vm": {
+    "addr_type": 2,
+    "native": {
+      "multisign": {
+        "enable_manual_run": true
+      }
+    },
+    "support_list": [
+      "wasmer",
+      "gasm",
+      "evm",
+      "dockergo",
+      "wxvm"
+    ]
+  }
+}
+
+===== bob =====
+{
+  "account_config": {
+    "default_gas": 100,
+    "default_gas_price": 0.1,
+    "install_base_gas": 10000,
+    "install_gas_price": 0.001
+  },
+  "auth_type": "permissionedWithCert",
+  "block": {
+    "block_interval": 200,
+    "block_size": 500,
+    "block_timeout": 30,
+    "block_tx_capacity": 1000,
+    "tx_timeout": 600,
+    "tx_timestamp_verify": true
+  },
+  "chain_id": "chain1",
+  "consensus": {
+    "nodes": [
+      {
+        "node_id": [
+          "QmVaLj1qD4XUMd6aFZ9oGTjS3eC8mndDsJjUTczBLiM6Tf"
+        ],
+        "org_id": "wx-org1.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmWhHzFc3BTMv2wJF9Wpg2uoaFSK3yS2VKSZx8R2umv71E"
+        ],
+        "org_id": "wx-org2.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmNkFvyD9XT4goo29vPmyJFmuYPyBaR8mSYtd4edaXXBAd"
+        ],
+        "org_id": "wx-org3.chainmaker.org"
+      },
+      {
+        "node_id": [
+          "QmYWAv7dNh9vSwN5xU5MK5WqTGT4QAxPSEhK9ZYUQLiQBV"
+        ],
+        "org_id": "wx-org4.chainmaker.org"
+      }
+    ],
+    "type": 1
+  },
+  "contract": {},
+  "core": {
+    "consensus_turbo_config": {},
+    "enable_conflicts_bit_window": true,
+    "tx_scheduler_timeout": 10,
+    "tx_scheduler_validate_timeout": 10
+  },
+  "crypto": {
+    "hash": "SHA256"
+  },
+  "resource_policies": [
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "SELF"
+      },
+      "resource_name": "CHAIN_CONFIG-NODE_ID_UPDATE"
+    },
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "MAJORITY"
+      },
+      "resource_name": "CHAIN_CONFIG-TRUST_ROOT_ADD"
+    },
+    {
+      "policy": {
+        "role_list": [
+          "ADMIN"
+        ],
+        "rule": "ANY"
+      },
+      "resource_name": "CHAIN_CONFIG-CERTS_FREEZE"
+    },
+    {
+      "policy": {
+        "rule": "ANY"
+      },
+      "resource_name": "CONTRACT_MANAGE-INIT_CONTRACT"
+    }
+  ],
+  "trust_roots": [
+    {
+      "org_id": "wx-org4.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDCQ9UMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnNC5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmc0LmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmc0LmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzQuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATeeuVRpPCpsn8jSQJH\nPa1r6ZV96rf2f4YNgAfm95tEjD9a22J/hqrv/1NuL6dRrZ3G+JqKMXNS9XxU26AE\n/Lvpo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCBboKI7GwO/lwuacpV71C995xS32qRj0N6rmdzU5LvJWTBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmc0LmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIQCYod3EHkR3ZOEh70pp+vUv\n/T2EBeek1MwK/3DNzvCW9gIgcnd7f18Otv0SP2eSqkdMbuE3RMzaSTcZ7rsy26OM\nMCk=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org3.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDDHINMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMy5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmczLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmczLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzMuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASjRcd7uMq/Y0vXNf+h\nTJWyOglwUjbVi0Q4vZimagEm+LTpw+hZR31VlZ0utnByCEuElQ6WIMVj0PVszV6m\nhFEAo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCDXCAwY8syqBT1B85BKG2f5dRpEBL7V+adO1VtP9NEoUjBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmczLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIC4kgfxWnVllKr9Fw5BxlV+W\nvdmOoxv2R42IETx/0JoYAiEAmSqYdBUSCz2ktTKcCtSeq1xfRWcV9Xuv3YgB1C3s\nG7E=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org2.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDBb0VMAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMi5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmcyLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmcyLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzIuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAQWTUwBifY+HHia77/E\nzQBOJJhbrp/3DGOI4YLvjQsuj3eq0rPjKFfMhpkF27ots4zc1KEb11kbh+OIrBCD\nhmhqo4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCDv7wZFWY7GeH/y2aefSyzWCt+gZiRsHauqS0++wVynJzBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmcyLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIQDS+FQtXHS06ygJAS9k0fpA\nVra4Mt4m+vS5sRqlF7pgsQIgMdfN0N7fYcpRLdOf/4i+/U0Pv0rdO+EadYzzskUF\nnNk=\n-----END CERTIFICATE-----\n"
+      ]
+    },
+    {
+      "org_id": "wx-org1.chainmaker.org",
+      "root": [
+        "-----BEGIN CERTIFICATE-----\nMIICnjCCAkSgAwIBAgIDCWX0MAoGCCqGSM49BAMCMIGKMQswCQYDVQQGEwJDTjEQ\nMA4GA1UECBMHQmVpamluZzEQMA4GA1UEBxMHQmVpamluZzEfMB0GA1UEChMWd3gt\nb3JnMS5jaGFpbm1ha2VyLm9yZzESMBAGA1UECxMJcm9vdC1jZXJ0MSIwIAYDVQQD\nExljYS53eC1vcmcxLmNoYWlubWFrZXIub3JnMB4XDTI2MTExODEyMjQ0NloXDTM2\nMTExNTEyMjQ0NlowgYoxCzAJBgNVBAYTAkNOMRAwDgYDVQQIEwdCZWlqaW5nMRAw\nDgYDVQQHEwdCZWlqaW5nMR8wHQYDVQQKExZ3eC1vcmcxLmNoYWlubWFrZXIub3Jn\nMRIwEAYDVQQLEwlyb290LWNlcnQxIjAgBgNVBAMTGWNhLnd4LW9yZzEuY2hhaW5t\nYWtlci5vcmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAARDg+g4yXeTifbMonPF\n/XiCmW3p694u3mLs46qv1sbnAXewbX3qh94lSy18+Ym9LCxNWB7U4gbJvUjIZo95\n/PMro4GWMIGTMA4GA1UdDwEB/wQEAwIBBjAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCAG6R/2Rl424NykAYe6ujdKgAwpuE4fBJItunsAIkkB+TBFBgNVHREEPjA8\ngg5jaGFpbm1ha2VyLm9yZ4IJbG9jYWxob3N0ghljYS53eC1vcmcxLmNoYWlubWFr\nZXIub3JnhwR/AAABMAoGCCqGSM49BAMCA0gAMEUCIEXu+SBj3+nmEYqMrXTA2QeJ\nZI4luuUC41IPpz4GlPTvAiEAqabAR4uP/9HfL1aNnCvfhgmIUZGiXl4mu7j98F+O\nXiA=\n-----END CERTIFICATE-----\n"
+      ]
+    }
+  ],
+  "version": "2030400",
+  "vm": {
+    "addr_type": 2,
+    "native": {
+      "multisign": {
+        "enable_manual_run": true
+      }
+    },
+    "support_list": [
+      "wasmer",
+      "gasm",
+      "evm",
+      "dockergo",
+      "wxvm"
+    ]
+  }
+}
