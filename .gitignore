@@ -26,6 +26,9 @@ logs/
 *.pfx
 *.crt
 users.json
+课程作业/09-积分应用基础大作业/项目文件/final-points/settings.json
+课程作业/09-积分应用基础大作业/项目文件/final-points/config/
+课程作业/09-积分应用基础大作业/项目文件/final-points/results/
 *secret*
 *token*
 *password*

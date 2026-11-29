@@ -8,5 +8,6 @@
 *.mod text eol=lf
 *.sum text eol=lf
 *.sha256 text eol=lf
+*.json text eol=lf
 .gitignore text eol=lf
 .gitattributes text eol=lf
